@@ -8,12 +8,42 @@ let myData = null;
 
 
 
-
 // din kode her 
 
+const container =document.getElementById("app")
+  
+// Hent og vis data med delay
+setTimeout(() => {
+  myData = fetchData();
+ 
+  myData.forEach((animal, index) => {
+    const card = document.createElement("div");
+ 
+    card.classList.add("galleryCard")
+ 
+    const title = document.createElement("h2");
+    title.textContent = animal.name;
+ 
+    const img = document.createElement("img");
+    img.src = animal.picture;
+    img.alt = animal.name;
+    img.style.maxWidth = "100%";
+    img.style.borderRadius = "6px";
+ 
+    const desc = document.createElement("p");
+    desc.textContent = animal.shortDescription;
+ 
+    card.appendChild(title);
+    card.appendChild(img);
+    card.appendChild(desc);
+ 
+    container.appendChild(card);
+  });
+ 
+}, myLoadTime);
+ 
 
-
-
+            
 
 
 /*  get data function  DO NOT TOUCH!!!!! ......................................................*/
